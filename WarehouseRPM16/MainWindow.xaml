@@ -1,0 +1,44 @@
+﻿<Window x:Class="WarehouseRPM16.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Складская система" Height="600" Width="900">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="_Обновить" Click="RefreshMenuItem_Click"/>
+                <Separator/>
+                <MenuItem Header="_Выход" Click="ExitMenuItem_Click"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе" Click="AboutMenuItem_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+            <Button x:Name="btnAdd" Content="Добавить" Width="80" Margin="2" Click="BtnAdd_Click"/>
+            <Button x:Name="btnEdit" Content="Редактировать" Width="80" Margin="2" Click="BtnEdit_Click"/>
+            <Button x:Name="btnDelete" Content="Удалить" Width="80" Margin="2" Click="BtnDelete_Click"/>
+
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="5,0"/>
+            <TextBox x:Name="txtSearch" Width="200" Margin="2" ToolTip="Поиск по всем полям"/>
+            <Button Content="Найти" Width="60" Margin="2" Click="BtnSearch_Click"/>
+
+            <TextBlock Text="Фильтр по:" VerticalAlignment="Center" Margin="5,0"/>
+            <ComboBox x:Name="cmbFilterColumn" Width="130" Margin="2">
+                <ComboBoxItem>Номер поставщика</ComboBoxItem>
+                <ComboBoxItem>Фамилия</ComboBoxItem>
+                <ComboBoxItem>Имя</ComboBoxItem>
+                <ComboBoxItem>Город поставщика</ComboBoxItem>
+                <ComboBoxItem>Название детали</ComboBoxItem>
+                <ComboBoxItem>Цвет</ComboBoxItem>
+                <ComboBoxItem>Город хранения</ComboBoxItem>
+            </ComboBox>
+            <TextBox x:Name="txtFilterValue" Width="150" Margin="2"/>
+            <Button Content="Применить" Width="70" Margin="2" Click="BtnFilter_Click"/>
+            <Button Content="Сброс" Width="60" Margin="2" Click="BtnClearFilter_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dataGrid" AutoGenerateColumns="True" IsReadOnly="True" 
+                  SelectionMode="Single" SelectionUnit="FullRow" Margin="5"/>
+    </DockPanel>
+</Window>
